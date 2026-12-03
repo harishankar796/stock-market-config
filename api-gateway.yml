@@ -21,3 +21,22 @@ spring:
          uri: lb://COMPANY-SERVICE
          predicates: - path=/api/companies/**
             
+        -id: stock-service
+         uri: lb://STOCK-SERVICE
+         predicates: - path=/api/stocks/**
+
+        -id: upload-service
+         uri: lb://UPLOAD-SERVICE
+         predicates: - path=/api/uploads/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+         
