@@ -1,1 +1,16 @@
+server:
+  port: 8081
 
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stock_user_db
+    username: postgres
+    password: postgres
+
+jpa:
+  hibernate:
+    ddl-auto: update
+
+jwt:
+  secret: stockmarket123456
+    
