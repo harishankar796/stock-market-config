@@ -1,1 +1,20 @@
+server:
+  port: 8080
+spring:
+  cloud: 
+    gateway: 
 
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      router:
+
+        -id: user-service
+         uri: lb://USER-SERVICE
+         predicates: - path=/api/users/**
+
+        -id: company-service
+         uri: lb://COMPANY-SERVICE
+         predicates: - path=/api/companies/**
+            
