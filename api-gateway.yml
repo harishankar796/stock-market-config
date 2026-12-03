@@ -1,5 +1,6 @@
 server:
   port: 8080
+
 spring:
   cloud: 
     gateway: 
@@ -10,7 +11,7 @@ spring:
           lower-case-service-id: true
 
           
-      router:
+      routers:
 
         -id: user-service
          uri: lb://USER-SERVICE
