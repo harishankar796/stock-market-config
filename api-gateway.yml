@@ -2,32 +2,33 @@ server:
   port: 8080
 
 spring:
-  cloud: 
-    gateway: 
-
+  cloud:
+    gateway:
       discovery:
         locator:
           enabled: true
           lower-case-service-id: true
 
-          
       routes:
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
 
-        -id: user-service
-         uri: lb://USER-SERVICE
-         predicates: - path=/api/users/**
+        - id: company-service
+          uri: lb://COMPANY-SERVICE
+          predicates:
+            - Path=/api/companies/**
 
-        -id: company-service
-         uri: lb://COMPANY-SERVICE
-         predicates: - path=/api/companies/**
-            
-        -id: stock-service
-         uri: lb://STOCK-SERVICE
-         predicates: - path=/api/stocks/**
+        - id: stock-service
+          uri: lb://STOCK-SERVICE
+          predicates:
+            - Path=/api/stocks/**
 
-        -id: upload-service
-         uri: lb://UPLOAD-SERVICE
-         predicates: - path=/api/uploads/**
+        - id: upload-service
+          uri: lb://UPLOAD-SERVICE
+          predicates:
+            - Path=/api/uploads/**
 
 eureka:
   client:
@@ -39,4 +40,3 @@ management:
     web:
       exposure:
         include: "*"
-         
