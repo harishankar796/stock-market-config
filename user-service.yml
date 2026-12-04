@@ -19,5 +19,5 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
 
 jwt:
-  secret: stokemarket-secret-key-for-jwt-token
+  secret: XsfE+FcNPz3yMg6FGQPM4TtNTmWxATKogO+j6CxgDdg=
     
