@@ -4,6 +4,16 @@ server:
 spring:
   application:
     name: upload-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/stock_user_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true    
     
   kafka:
     bootstrap-servers: localhost:9092
